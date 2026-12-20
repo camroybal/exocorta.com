@@ -1,0 +1,111 @@
+---
+interface Props {
+  index: string;
+  label: string;
+  refCode?: string;
+  id?: string;
+}
+
+const { index, label, refCode, id } = Astro.props;
+---
+
+<div class="plate-head" id={id} aria-hidden={id ? undefined : 'true'}>
+  <span class="plate-head__idx">{index}</span>
+  <span class="plate-head__label">{label}</span>
+  <span class="plate-head__rule"></span>
+  <span class="plate-head__hatch"></span>
+  {refCode && <span class="plate-head__ref">{refCode}</span>}
+</div>
+
+<style>
+  .plate-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-width: 0;
+    border-bottom: 1px solid var(--line-mid);
+    padding-bottom: 0.5rem;
+  }
+
+  .plate-head__idx {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-width: 2rem;
+    height: 1.45rem;
+    padding-inline: 0.45rem;
+    background: var(--ink-bright);
+    color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .plate-head__label {
+    flex: none;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .plate-head__rule {
+    flex: 1 1 auto;
+    min-width: 12px;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .plate-head__hatch {
+    flex: 0 0 clamp(32px, 8vw, 108px);
+    height: 8px;
+    background: repeating-linear-gradient(
+      -55deg,
+      var(--ink) 0 3px,
+      transparent 3px 7px
+    );
+    opacity: 0.78;
+  }
+
+  .plate-head__ref {
+    flex: none;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 40em) {
+    .plate-head {
+      gap: 0.5rem;
+    }
+
+    .plate-head__hatch {
+      display: none;
+    }
+
+    .plate-head__label {
+      white-space: normal;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+    }
+
+    .plate-head__ref {
+      display: none;
+    }
+  }
+</style>

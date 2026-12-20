@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlateHeader from '../components/PlateHeader.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`404 — ${SITE.name}`}
+  description="Route not found on the Exocorta site."
+  noindex
+>
+  <section class="notfound" aria-labelledby="nf-title">
+    <div class="wrap">
+      <PlateHeader index="404" label="Route unallocated // Error" refCode="EXO—ERR" />
+
+      <div class="nf-code wordmark" aria-hidden="true">404</div>
+
+      <div class="nf-bottom">
+        <div class="nf-copy">
+          <h1 id="nf-title">Route not found.</h1>
+          <p>
+            This path is not part of the public index. It may have moved, been withdrawn, or never
+            existed.
+          </p>
+        </div>
+
+        <div class="nf-actions">
+          <a class="btn btn--solid" href="/">Return to index →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding-top: clamp(1.6rem, 3.2vw, 2.8rem);
+    padding-bottom: clamp(3rem, 7vw, 6.5rem);
+  }
+
+  .nf-code {
+    display: block;
+    width: 100%;
+    padding-block: clamp(2rem, 5vw, 4.2rem);
+    color: var(--ink-bright);
+    font-size: min(12rem, 28vw);
+    line-height: 0.9;
+    letter-spacing: 0.04em;
+    text-align: center;
+    transform-origin: center center;
+    user-select: none;
+  }
+
+  .nf-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.8rem 3rem;
+    padding-top: clamp(1.2rem, 2.2vw, 1.8rem);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .nf-copy h1 {
+    color: var(--ink-bright);
+    font-size: clamp(1.6rem, 3.4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .nf-copy p {
+    max-width: 50ch;
+    margin-top: 0.85rem;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .nf-actions {
+    display: flex;
+    align-items: center;
+  }
+</style>

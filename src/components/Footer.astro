@@ -1,0 +1,275 @@
+---
+import { NAV, SITE, SOCIALS } from '../data/site';
+import Mark from './Mark.astro';
+import TickScale from './TickScale.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <a class="footer-logo" href="/#top" aria-label={`${SITE.name} — home`}>
+        <Mark class="footer-mark" />
+        <span class="wordmark">{SITE.name}</span>
+      </a>
+      <p>
+        American independent AI research lab. Post-tensor computation, physics-first bio-model
+        replication, and ultra-compact design.
+      </p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <span class="label">Index</span>
+      <div class="footer-nav__links">
+        {NAV.map((link) => <a href={link.href}>{link.label}</a>)}
+        {
+          SOCIALS.map((social) => (
+            <a href={social.href} rel="me noopener noreferrer" target="_blank">
+              {social.label} ↗
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+
+    <div class="footer-status">
+      <span class="label">Status</span>
+      <span class="footer-status__val mono upper">
+        <span class="status-pip" aria-hidden="true"></span>
+        <span>{SITE.statusLabel}</span>
+      </span>
+      <span class="footer-status__sub">Internal research / {SITE.originLabel}</span>
+    </div>
+  </div>
+
+  <div class="wrap footer-scale">
+    <TickScale label="EXOCORTA // US" />
+  </div>
+
+  <div class="wrap footer-word-wrap" aria-hidden="true">
+    <div class="footer-word-frame">
+      <span class="footer-wordmark wordmark">{SITE.name}</span>
+      <span class="footer-word-meta mono upper">
+        <span>POST-TENSOR</span>
+        <span>REV. {year}</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom mono upper">
+    <span>© {year} {SITE.name}</span>
+    <span class="footer-bottom__center">United States // Independent research</span>
+    <a href="#top" class="to-top">↑ Top</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-top: var(--section-gap);
+    padding-bottom: calc(var(--frame-inset) + 1rem);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) auto auto;
+    align-items: start;
+    gap: 2rem clamp(2rem, 5vw, 4.5rem);
+    padding-top: 2rem;
+    padding-bottom: clamp(2rem, 4vw, 3.2rem);
+    border-top: 1px solid var(--line-mid);
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    max-width: 44ch;
+  }
+
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    color: var(--ink-bright);
+    font-size: 1.2rem;
+    text-decoration: none;
+  }
+
+  .footer-logo :global(.footer-mark) {
+    width: 20px;
+    height: 20px;
+  }
+
+  .footer-brand p {
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .footer-nav,
+  .footer-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .footer-nav__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .footer-status__val {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 30px;
+    color: var(--ink-bright);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  .footer-status__sub {
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .footer-nav a:hover {
+    color: var(--ink-bright);
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+
+  .footer-scale {
+    padding-block: 0.4rem;
+  }
+
+  .footer-word-wrap {
+    padding-top: clamp(1rem, 2.2vw, 1.8rem);
+  }
+
+  .footer-word-frame {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(0.8rem, 2vw, 1.4rem) clamp(0.9rem, 2vw, 1.6rem);
+    border-left: 1px solid var(--line-mid);
+    border-right: 1px solid var(--line-mid);
+    overflow: hidden;
+    background:
+      linear-gradient(var(--ink), var(--ink)) left top / 12px 1px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) right top / 12px 1px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) left bottom / 12px 1px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) right bottom / 12px 1px no-repeat;
+  }
+
+  .footer-wordmark {
+    display: block;
+    color: var(--ink-bright);
+    font-size: clamp(1.8rem, 8vw, 7.2rem);
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    user-select: none;
+    padding-right: 0.14em;
+  }
+
+  .footer-word-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    flex: none;
+    color: var(--muted);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    padding-bottom: 0.2rem;
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: clamp(1.1rem, 2vw, 1.6rem);
+    padding-bottom: 0.5rem;
+    color: var(--muted);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+
+  .to-top {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .to-top:hover {
+    color: var(--ink-bright);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (max-width: 52em) {
+    .footer-top {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+
+    .footer-word-meta {
+      display: none;
+    }
+  }
+
+  @media (max-width: 36em) {
+    .footer-top {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .footer-nav__links {
+      flex-flow: row wrap;
+      gap: 0.2rem 1.2rem;
+    }
+
+    .footer-bottom {
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+    }
+
+    .footer-bottom__center {
+      order: 3;
+      flex-basis: 100%;
+    }
+
+    .to-top {
+      margin-left: auto;
+    }
+  }
+</style>

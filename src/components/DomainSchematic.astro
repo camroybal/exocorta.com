@@ -1,0 +1,177 @@
+---
+interface Props {
+  kind: 'post-tensor' | 'bio-model' | 'compact' | 'sovereign';
+}
+
+const { kind } = Astro.props;
+
+// Bio-model coupled oscillation curve
+let bioWave = '';
+let bioWave2 = '';
+for (let i = 0; i <= 64; i++) {
+  const t = i / 64;
+  const x = +(16 + t * 248).toFixed(1);
+  const env = Math.sin(t * Math.PI);
+  const y1 = +(48 - Math.sin(t * Math.PI * 5) * (10 + env * 14)).toFixed(1);
+  const y2 = +(48 - Math.cos(t * Math.PI * 8) * (5 + env * 9)).toFixed(1);
+  bioWave += `${i === 0 ? 'M' : 'L'}${x} ${y1}`;
+  bioWave2 += `${i === 0 ? 'M' : 'L'}${x} ${y2}`;
+}
+
+// Post-tensor field streamlines
+const streamlines: string[] = [];
+for (let row = 0; row < 5; row++) {
+  let d = '';
+  for (let i = 0; i <= 32; i++) {
+    const t = i / 32;
+    const x = +(148 + t * 116).toFixed(1);
+    const y = +(20 + row * 14 + Math.sin(t * Math.PI * 2 + row * 0.55) * 6.5).toFixed(1);
+    d += `${i === 0 ? 'M' : 'L'}${x} ${y}`;
+  }
+  streamlines.push(d);
+}
+---
+
+<div class="domain-schem" aria-hidden="true">
+  <svg viewBox="0 0 280 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- shared subtle crosshairs -->
+    <g stroke="currentColor" stroke-width="0.5" opacity="0.16">
+      <line x1="0" y1="48" x2="280" y2="48" stroke-dasharray="2 4" />
+      <line x1="140" y1="0" x2="140" y2="96" stroke-dasharray="2 4" />
+    </g>
+
+    {
+      kind === 'post-tensor' && (
+        <g>
+          {/* Left: dense rigid orthogonal matrix (struck) */}
+          <g stroke="currentColor" stroke-width="0.7" opacity="0.32">
+            {[0, 1, 2, 3, 4].map((r) =>
+              [0, 1, 2, 3, 4].map((c) => (
+                <rect x={22 + c * 15} y={16 + r * 13} width="11" height="9" />
+              ))
+            )}
+          </g>
+          <line x1="18" y1="82" x2="100" y2="14" stroke="currentColor" stroke-width="1" opacity="0.65" />
+
+          {/* Transition chevron */}
+          <path d="M114 40 124 48 114 56M122 40 132 48 122 56" stroke="var(--ink-bright)" stroke-width="1.3" />
+
+          {/* Right: continuous curved manifold field lines */}
+          <g stroke="var(--ink-bright)" stroke-width="1">
+            {streamlines.map((d, i) => (
+              <path d={d} opacity={+(0.42 + (i === 2 ? 0.58 : (i % 2) * 0.25)).toFixed(2)} />
+            ))}
+          </g>
+          <circle cx="178" cy="48" r="2.6" fill="var(--bg)" stroke="var(--ink-bright)" stroke-width="1.1" />
+          <circle cx="234" cy="46" r="2.6" fill="var(--ink-bright)" />
+        </g>
+      )
+    }
+
+    {
+      kind === 'bio-model' && (
+        <g>
+          {/* Nested membrane contours */}
+          <ellipse cx="140" cy="48" rx="92" ry="30" stroke="currentColor" stroke-width="0.6" opacity="0.24" />
+          <ellipse cx="140" cy="48" rx="64" ry="22" stroke="currentColor" stroke-width="0.7" opacity="0.36" stroke-dasharray="3 3" />
+          <ellipse cx="140" cy="48" rx="34" ry="12" stroke="var(--ink-bright)" stroke-width="1" opacity="0.72" />
+          {/* Harmonic traces */}
+          <path d={bioWave2} stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+          <path d={bioWave} stroke="var(--ink-bright)" stroke-width="1.3" opacity="0.95" />
+          {/* Focal nodes */}
+          <circle cx="140" cy="48" r="3.5" fill="var(--bg)" stroke="var(--ink-bright)" stroke-width="1.2" />
+          <rect x="138.8" y="46.8" width="2.4" height="2.4" fill="var(--ink-bright)" />
+          <path d="M16 42v12M264 42v12" stroke="currentColor" stroke-width="1" opacity="0.55" />
+        </g>
+      )
+    }
+
+    {
+      kind === 'compact' && (
+        <g>
+          {/* Dramatic outer envelope vs tight core footprint */}
+          <rect x="44" y="10" width="192" height="76" stroke="currentColor" stroke-width="0.7" stroke-dasharray="4 4" opacity="0.35" />
+          <rect x="76" y="21" width="128" height="54" stroke="currentColor" stroke-width="0.8" opacity="0.5" />
+          <rect x="104" y="31" width="72" height="34" stroke="currentColor" stroke-width="1" opacity="0.72" />
+          <rect x="128" y="40" width="24" height="16" fill="var(--ink-bright)" />
+          {/* Diagonal compression vectors */}
+          <g stroke="var(--ink-bright)" stroke-width="0.9" opacity="0.8">
+            <path d="M44 10 124 38" />
+            <path d="M236 10 156 38" />
+            <path d="M44 86 124 58" />
+            <path d="M236 86 156 58" />
+          </g>
+          {/* Outer corner brackets */}
+          <path d="M44 20V10h10M226 10h10v10M236 76v10h-10M54 86H44V76" stroke="var(--ink-bright)" stroke-width="1.2" />
+        </g>
+      )
+    }
+
+    {
+      kind === 'sovereign' && (
+        <g>
+          {/* Closed geometric boundary + internal verified lattice */}
+          <polygon
+            points="140,10 198,28 214,48 198,68 140,86 82,68 66,48 82,28"
+            stroke="currentColor"
+            stroke-width="0.7"
+            opacity="0.3"
+          />
+          <polygon
+            points="140,18 186,32 199,48 186,64 140,78 94,64 81,48 94,32"
+            stroke="var(--ink-bright)"
+            stroke-width="1.1"
+          />
+          {/* Radial tick struts */}
+          <g stroke="currentColor" stroke-width="0.8" opacity="0.5">
+            <line x1="20" y1="48" x2="62" y2="48" />
+            <line x1="218" y1="48" x2="260" y2="48" />
+            <circle cx="140" cy="48" r="21" stroke-dasharray="3 3" />
+          </g>
+          {/* Internal verification triad */}
+          <polygon points="140,34 154,56 126,56" stroke="var(--ink-bright)" stroke-width="1" fill="var(--bg)" />
+          <circle cx="140" cy="49" r="2.6" fill="var(--ink-bright)" />
+          <circle cx="140" cy="18" r="2.2" fill="var(--bg)" stroke="var(--ink-bright)" stroke-width="1" />
+          <circle cx="140" cy="78" r="2.2" fill="var(--bg)" stroke="var(--ink-bright)" stroke-width="1" />
+          <circle cx="81" cy="48" r="2.2" fill="var(--bg)" stroke="var(--ink-bright)" stroke-width="1" />
+          <circle cx="199" cy="48" r="2.2" fill="var(--bg)" stroke="var(--ink-bright)" stroke-width="1" />
+        </g>
+      )
+    }
+  </svg>
+</div>
+
+<style>
+  .domain-schem {
+    position: relative;
+    border: 1px solid var(--line);
+    background-color: var(--bg-panel);
+    background-image: var(--grid-paint);
+    background-size: 20px 20px;
+    padding: 0.55rem 0.65rem;
+    color: var(--ink);
+  }
+
+  .domain-schem::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--ink), var(--ink)) left top / 6px 1px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) left top / 1px 6px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) right top / 6px 1px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) right top / 1px 6px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) left bottom / 6px 1px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) left bottom / 1px 6px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) right bottom / 6px 1px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) right bottom / 1px 6px no-repeat;
+    opacity: 0.65;
+  }
+
+  .domain-schem svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

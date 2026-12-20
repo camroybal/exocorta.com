@@ -1,0 +1,287 @@
+---
+/**
+ * Procedural 3D wireframe cube lattice (3×3×3 cells / 4×4×4 vertices) + polar reticle
+ * and phase-trace strip. Pure abstract geometric schematic.
+ */
+const cx = 220;
+const cy = 152;
+const n = 3; // cells per axis (n + 1 vertices per axis)
+const half = 62;
+
+// Isometric-perspective rotation
+const yaw = 0.64;
+const pitch = 0.5;
+const roll = -0.06;
+
+function project(x3: number, y3: number, z3: number) {
+  // Rotate around Y (yaw)
+  const x1 = x3 * Math.cos(yaw) + z3 * Math.sin(yaw);
+  const z1 = -x3 * Math.sin(yaw) + z3 * Math.cos(yaw);
+
+  // Rotate around X (pitch)
+  const y2 = y3 * Math.cos(pitch) - z1 * Math.sin(pitch);
+  const z2 = y3 * Math.sin(pitch) + z1 * Math.cos(pitch);
+
+  // Slight roll around Z for compositional balance
+  const x2 = x1 * Math.cos(roll) - y2 * Math.sin(roll);
+  const yr = x1 * Math.sin(roll) + y2 * Math.cos(roll);
+
+  // Mild perspective
+  const s = 390 / (390 - z2 * 0.7);
+  return {
+    x: +(cx + x2 * s).toFixed(1),
+    y: +(cy + yr * s).toFixed(1),
+    depth: z2,
+  };
+}
+
+// Build 4×4×4 lattice vertices
+const verts: ReturnType<typeof project>[][][] = [];
+for (let i = 0; i <= n; i++) {
+  const x = (i / n) * 2 - 1;
+  const plane: ReturnType<typeof project>[][] = [];
+  for (let j = 0; j <= n; j++) {
+    const y = (j / n) * 2 - 1;
+    const row: ReturnType<typeof project>[] = [];
+    for (let k = 0; k <= n; k++) {
+      const z = (k / n) * 2 - 1;
+      row.push(project(x * half, y * half, z * half));
+    }
+    plane.push(row);
+  }
+  verts.push(plane);
+}
+
+// Build all lattice edges separated into internal vs outer bounding edges
+interface Edge {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  opacity: number;
+  depth: number;
+  outer: boolean;
+}
+const edges: Edge[] = [];
+const maxD = half * 1.72;
+
+const addEdge = (
+  a: ReturnType<typeof project>,
+  b: ReturnType<typeof project>,
+  outer: boolean
+) => {
+  const depth = (a.depth + b.depth) * 0.5;
+  const norm = Math.max(0, Math.min(1, (depth + maxD) / (maxD * 2)));
+  const opacity = +(outer ? 0.34 + norm * 0.62 : 0.14 + norm * 0.44).toFixed(2);
+  edges.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, opacity, depth, outer });
+};
+
+for (let i = 0; i <= n; i++) {
+  for (let j = 0; j <= n; j++) {
+    for (let k = 0; k <= n; k++) {
+      const onI = i === 0 || i === n;
+      const onJ = j === 0 || j === n;
+      const onK = k === 0 || k === n;
+      if (i < n) addEdge(verts[i][j][k], verts[i + 1][j][k], onJ && onK);
+      if (j < n) addEdge(verts[i][j][k], verts[i][j + 1][k], onI && onK);
+      if (k < n) addEdge(verts[i][j][k], verts[i][j][k + 1], onI && onJ);
+    }
+  }
+}
+
+// Paint far-to-near so foreground edges layer crisply over background edges
+edges.sort((a, b) => a.depth - b.depth);
+
+// Subtle vertex cross/dots for interior + surface lattice points
+const latticeDots: { x: number; y: number; opacity: number; r: number }[] = [];
+for (let i = 0; i <= n; i++) {
+  for (let j = 0; j <= n; j++) {
+    for (let k = 0; k <= n; k++) {
+      const p = verts[i][j][k];
+      const norm = Math.max(0, Math.min(1, (p.depth + maxD) / (maxD * 2)));
+      latticeDots.push({
+        x: p.x,
+        y: p.y,
+        opacity: +(0.15 + norm * 0.5).toFixed(2),
+        r: norm > 0.68 ? 1.35 : 0.95,
+      });
+    }
+  }
+}
+
+// Animated stepped trace threading cleanly through the 3D lattice
+const traceCoords: [number, number, number][] = [
+  [0, 3, 0],
+  [0, 2, 0],
+  [1, 2, 0],
+  [1, 2, 1],
+  [1, 1, 1],
+  [2, 1, 1],
+  [2, 1, 2],
+  [2, 2, 2],
+  [3, 2, 2],
+  [3, 1, 2],
+  [3, 0, 2],
+  [3, 0, 3],
+];
+const tracePts = traceCoords.map(([i, j, k]) => verts[i][j][k]);
+const traceD = tracePts.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${p.x} ${p.y}`).join('');
+
+// Pinned phase nodes along the active lattice path
+const nodes = [tracePts[0], tracePts[4], tracePts[6], tracePts[8], tracePts[11]];
+
+// Polar compass ticks around outer reticle ring
+const tickCount = 72;
+const polarTicks: { x1: number; y1: number; x2: number; y2: number; major: boolean }[] = [];
+for (let i = 0; i < tickCount; i++) {
+  const a = (i / tickCount) * Math.PI * 2;
+  const major = i % 9 === 0;
+  const rInner = major ? 120 : 124;
+  const rOuter = 129;
+  polarTicks.push({
+    x1: +(cx + Math.cos(a) * rInner).toFixed(1),
+    y1: +(cy + Math.sin(a) * rInner).toFixed(1),
+    x2: +(cx + Math.cos(a) * rOuter).toFixed(1),
+    y2: +(cy + Math.sin(a) * rOuter).toFixed(1),
+    major,
+  });
+}
+
+// Bottom oscilloscope coupled-wave traces
+const waveW = 408;
+const waveX0 = 16;
+const waveY0 = 316;
+let waveA = '';
+let waveB = '';
+const wavePts = 120;
+for (let i = 0; i <= wavePts; i++) {
+  const t = i / wavePts;
+  const x = +(waveX0 + t * waveW).toFixed(1);
+  const y1 = +(waveY0 - Math.sin(t * Math.PI * 6) * Math.cos(t * Math.PI * 2.1) * 14).toFixed(1);
+  const y2 = +(waveY0 - Math.sin(t * Math.PI * 10 + 0.9) * Math.sin(t * Math.PI * 1.4) * 11).toFixed(1);
+  waveA += `${i === 0 ? 'M' : 'L'}${x} ${y1}`;
+  waveB += `${i === 0 ? 'M' : 'L'}${x} ${y2}`;
+}
+
+// Histogram bars along very bottom edge of trace strip
+const bars: { x: number; h: number }[] = [];
+for (let i = 0; i < 58; i++) {
+  const t = i / 57;
+  const val = Math.abs(Math.sin(t * Math.PI * 5.2 + 0.4) * Math.cos(t * Math.PI * 2.8));
+  bars.push({ x: waveX0 + i * 7.1, h: +(2 + val * 11).toFixed(1) });
+}
+---
+
+<svg
+  class="hero-manifold"
+  viewBox="0 0 440 356"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <!-- subtle horizontal/vertical axis hairlines -->
+  <g stroke="currentColor" stroke-width="0.6" opacity="0.2">
+    <line x1="16" y1={cy} x2="424" y2={cy} stroke-dasharray="2 5" />
+    <line x1={cx} y1="12" x2={cx} y2="290" stroke-dasharray="2 5" />
+  </g>
+
+  <!-- outer polar measurement ring -->
+  <g class="manifold-ring" stroke="currentColor">
+    <circle cx={cx} cy={cy} r="129" stroke-width="0.6" opacity="0.22" />
+    <circle cx={cx} cy={cy} r="118" stroke-width="0.7" opacity="0.16" stroke-dasharray="3 6" />
+    <circle cx={cx} cy={cy} r="134" stroke-width="1" opacity="0.45" stroke-dasharray="44 68" />
+    {
+      polarTicks.map((t) => (
+        <line
+          x1={t.x1}
+          y1={t.y1}
+          x2={t.x2}
+          y2={t.y2}
+          stroke-width={t.major ? 1.1 : 0.6}
+          opacity={t.major ? 0.78 : 0.3}
+        />
+      ))
+    }
+  </g>
+
+  <!-- 3D cube lattice wireframe (painter-sorted far to near) -->
+  <g stroke="currentColor" stroke-linecap="square">
+    {
+      edges.map((e) => (
+        <line
+          x1={e.x1}
+          y1={e.y1}
+          x2={e.x2}
+          y2={e.y2}
+          stroke-width={e.outer ? 1.15 : 0.65}
+          opacity={e.opacity}
+        />
+      ))
+    }
+  </g>
+
+  <!-- lattice vertex markers -->
+  <g fill="currentColor">
+    {latticeDots.map((d) => <circle cx={d.x} cy={d.y} r={d.r} opacity={d.opacity} />)}
+  </g>
+
+  <!-- highlighted stepped path traversing the 3D lattice -->
+  <path
+    class="manifold-helix"
+    d={traceD}
+    stroke="var(--ink-bright)"
+    stroke-width="1.55"
+    stroke-linejoin="round"
+    opacity="0.94"
+  />
+
+  <!-- pinned phase nodes -->
+  <g>
+    {
+      nodes.map((n, idx) => (
+        <g transform={`translate(${n.x} ${n.y})`}>
+          <circle r={idx === 2 ? 5.5 : 3.8} stroke="var(--ink-bright)" stroke-width="1.15" fill="var(--bg)" />
+          <rect x="-1.2" y="-1.2" width="2.4" height="2.4" fill="var(--ink-bright)" />
+        </g>
+      ))
+    }
+  </g>
+
+  <!-- corner bracketed micro tags inside canvas -->
+  <g fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.2">
+    <text x="16" y="24" opacity="0.62">TOPOLOGY // CUBIC LATTICE</text>
+    <text x="424" y="24" text-anchor="end" opacity="0.62">PHASE [A/B]</text>
+    <text x="16" y="284" opacity="0.52">MODE: COUPLED</text>
+    <text x="424" y="284" text-anchor="end" opacity="0.52">NON-TENSOR</text>
+  </g>
+
+  <!-- bottom oscilloscope & impulse strip -->
+  <line x1="16" y1="296" x2="424" y2="296" stroke="currentColor" stroke-width="0.7" opacity="0.35" />
+  <line x1="16" y1={waveY0} x2="424" y2={waveY0} stroke="currentColor" stroke-width="0.5" opacity="0.2" stroke-dasharray="2 4" />
+  <path d={waveB} stroke="currentColor" stroke-width="0.85" opacity="0.38" />
+  <path d={waveA} stroke="var(--ink-bright)" stroke-width="1.25" opacity="0.92" />
+
+  <g fill="currentColor" opacity="0.42">
+    {bars.map((b) => <rect x={b.x} y={350 - b.h} width="2.2" height={b.h} />)}
+  </g>
+</svg>
+
+<style>
+  .hero-manifold {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--ink);
+  }
+
+  .manifold-ring {
+    transform-box: view-box;
+    transform-origin: 220px 152px;
+    animation: exo-spin-slow 120s linear infinite;
+  }
+
+  .manifold-helix {
+    stroke-dasharray: 12 4;
+    animation: exo-dash 18s linear infinite;
+  }
+</style>

@@ -1,0 +1,1012 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlateHeader from '../components/PlateHeader.astro';
+import TickScale from '../components/TickScale.astro';
+import HeroManifold from '../components/HeroManifold.astro';
+import DomainSchematic from '../components/DomainSchematic.astro';
+import { SITE } from '../data/site';
+
+const specs = [
+  { label: 'Jurisdiction', value: 'United States' },
+  { label: 'Paradigm', value: 'Post-tensor computation' },
+  { label: 'Focus', value: 'Physics-first · Bio-model · Compact' },
+  { label: 'Orientation', value: 'First-principles / post-tensor' },
+];
+
+const matrix = [
+  {
+    axis: 'Primary substrate',
+    prevailing: 'Dense matrix scaling',
+    direction: 'Physics-first dynamics',
+  },
+  {
+    axis: 'Design origin',
+    prevailing: 'Statistical approximation',
+    direction: 'Bio-model replication',
+  },
+  {
+    axis: 'Envelope',
+    prevailing: 'Expanding compute footprint',
+    direction: 'Ultra-compact architecture',
+  },
+  {
+    axis: 'Constraint model',
+    prevailing: 'Hardware-bound growth',
+    direction: 'Thermodynamic & physical bounds',
+  },
+  {
+    axis: 'Infrastructure',
+    prevailing: 'Hyperscale concentration',
+    direction: 'Resilient domestic deployability',
+  },
+  {
+    axis: 'Research cadence',
+    prevailing: 'Short-cycle releases',
+    direction: 'Long-horizon foundations',
+  },
+];
+
+const domains = [
+  {
+    code: 'D—01',
+    kind: 'post-tensor' as const,
+    title: 'Post-Tensor Computation',
+    body: 'Moving beyond dense matrix multiplication as the sole computational primitive. Exploring structured formulations where capability arises from underlying dynamics rather than brute-force parameter count.',
+    scope: 'Representation · Dynamics',
+  },
+  {
+    code: 'D—02',
+    kind: 'bio-model' as const,
+    title: 'Physics-First Bio-Model Replication',
+    body: 'Biological systems compute within strict energetic and structural limits. We investigate the physical mechanisms behind biological organization to ground model design in first principles instead of metaphor.',
+    scope: 'First principles · Biophysics',
+  },
+  {
+    code: 'D—03',
+    kind: 'compact' as const,
+    title: 'Ultra-Compact Design',
+    body: 'Engineering radical reductions in memory, footprint, and power demand. Smaller, disciplined envelopes expand where capable intelligence can run — from constrained hardware to resilient local nodes.',
+    scope: 'Footprint · Energy envelope',
+  },
+  {
+    code: 'D—04',
+    kind: 'sovereign' as const,
+    title: 'Sovereign Capability & Bounds',
+    body: 'Long-horizon foundational work conducted in the United States. Prioritizing durable domestic capacity, formal verification boundaries, and independence from fragile single-point infrastructure.',
+    scope: 'Resilience · Verification',
+  },
+];
+
+const posture = [
+  {
+    code: 'P—01',
+    title: 'Independent mandate',
+    body: 'Long-horizon work free from short-cycle product pressure — allowing foundational questions to be pursued to physical depth.',
+    status: 'Active',
+    active: true,
+  },
+  {
+    code: 'P—02',
+    title: 'American provenance',
+    body: 'An independent lab operating in the United States, focused on enduring scientific rigor and sovereign long-term technological capability.',
+    status: 'US-based',
+    active: true,
+  },
+  {
+    code: 'P—03',
+    title: 'Physics over theater',
+    body: 'Progress is bounded by physical plausibility, energetic reality, and reproducible behavior — not benchmark cycles or product launches.',
+    status: 'Strict',
+    active: true,
+  },
+  {
+    code: 'P—04',
+    title: 'Staged publication',
+    body: 'Documentation, technical notes, and artifacts will be released selectively only when complete and ready for rigorous scrutiny.',
+    status: 'Staged',
+    active: false,
+  },
+];
+---
+
+<BaseLayout>
+  <!-- HERO ---------------------------------------------------------------- -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-meta mono upper">
+        <span class="hero-meta__left">
+          <span class="status-pip" aria-hidden="true"></span>
+          <span>American independent AI research lab</span>
+        </span>
+        <span class="hero-meta__right">DOC. EXO—00 // REV. 2026</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h1 class="hero-title" id="hero-title">
+            Intelligence after the tensor era.
+          </h1>
+
+          <p class="hero-lede">
+            {SITE.name} is an American independent research lab developing next-generation AI
+            foundations in a post-tensor world — grounded in physics-first bio-model replication and
+            ultra-compact design.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn--solid" href="#thesis">Read thesis ↓</a>
+            <a class="btn" href="#domains">Research domains</a>
+          </div>
+
+          <div class="hero-state mono upper" aria-label="Research status summary">
+            <span class="hero-cells" aria-hidden="true">
+              <i class="on"></i>
+              <i class="on"></i>
+              <i class="on"></i>
+              <i></i>
+            </span>
+            <span class="hero-state__item">Phase: Active research</span>
+            <span class="hero-state__sep" aria-hidden="true">/</span>
+            <span class="hero-state__item">Domain: Post-tensor</span>
+          </div>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="monitor">
+            <svg class="monitor__cut monitor__cut--tl" viewBox="0 0 14 14" aria-hidden="true">
+              <path d="M0 14 14 0" />
+            </svg>
+            <svg class="monitor__cut monitor__cut--tr" viewBox="0 0 22 22" aria-hidden="true">
+              <path d="M0 0 22 22" />
+            </svg>
+            <svg class="monitor__cut monitor__cut--bl" viewBox="0 0 14 14" aria-hidden="true">
+              <path d="M0 0 14 14" />
+            </svg>
+
+            <div class="monitor__bar mono upper">
+              <span class="monitor__tag">Fig. 00</span>
+              <span class="monitor__title">Coupled Manifold Schematic</span>
+              <span class="monitor__cells" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+
+            <div class="monitor__screen">
+              <HeroManifold />
+            </div>
+
+            <figcaption class="monitor__foot mono upper">
+              <span>Abstract representation</span>
+              <span>Cubic lattice</span>
+            </figcaption>
+          </div>
+        </figure>
+      </div>
+
+      <dl class="spec-strip">
+        {
+          specs.map((item) => (
+            <div class="spec-strip__item">
+              <dt class="label">{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- 01 // THESIS -------------------------------------------------------- -->
+  <section class="section" aria-labelledby="thesis-title">
+    <div class="wrap">
+      <PlateHeader index="01" label="Thesis // Post-tensor premise" refCode="SEC. 01" id="thesis" />
+
+      <div class="thesis-grid">
+        <div class="thesis-copy">
+          <h2 id="thesis-title">Scale alone is a brittle substrate.</h2>
+          <p>
+            The prevailing paradigm treats machine intelligence as an exercise in expanding dense
+            tensor multiplication. That trajectory demands ever-larger power envelopes, memory
+            hierarchies, and centralized silicon — while remaining structurally distant from how
+            physical and biological systems actually compute.
+          </p>
+          <p>
+            A post-tensor research agenda starts from a different foundation: deriving dynamics
+            from physical law and biological organization first, rather than approximating behavior
+            afterward through brute-force parameterization.
+          </p>
+          <p>
+            Pursuing that foundation in the United States is both a scientific discipline and a
+            question of durable national capability. Compact, physics-grounded systems widen where
+            intelligence can operate and reduce reliance on fragile hyperscale concentration.
+          </p>
+        </div>
+
+        <div class="matrix-wrap">
+          <div class="matrix-head mono upper">
+            <span>TAB. 01 — Paradigm comparison</span>
+            <span>Qualitative only</span>
+          </div>
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th scope="col">Axis</th>
+                <th scope="col">Tensor-first</th>
+                <th scope="col">Post-tensor premise</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                matrix.map((row) => (
+                  <tr>
+                    <th scope="row">{row.axis}</th>
+                    <td class="matrix__old">{row.prevailing}</td>
+                    <td class="matrix__new">{row.direction}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 // DOMAINS ------------------------------------------------------- -->
+  <section class="section" aria-labelledby="domains-title">
+    <div class="wrap">
+      <PlateHeader
+        index="02"
+        label="Research domains // Active vectors"
+        refCode="SEC. 02"
+        id="domains"
+      />
+
+      <div class="domains-intro">
+        <h2 id="domains-title">Four connected directions.</h2>
+        <p>
+          Core problem areas guiding the lab across computational geometry, biophysics,
+          compactness, and domestic resilience.
+        </p>
+      </div>
+
+      <ol class="domain-grid">
+        {
+          domains.map((domain) => (
+            <li class="domain-card">
+              <div class="domain-card__top mono upper">
+                <span class="domain-card__code">{domain.code}</span>
+                <span class="domain-card__scope">{domain.scope}</span>
+              </div>
+
+              <DomainSchematic kind={domain.kind} />
+
+              <div class="domain-card__body">
+                <h3>{domain.title}</h3>
+                <p>{domain.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 // POSTURE ------------------------------------------------------- -->
+  <section class="section" aria-labelledby="posture-title">
+    <div class="wrap">
+      <PlateHeader
+        index="03"
+        label="Operating posture // Research discipline"
+        refCode="SEC. 03"
+        id="posture"
+      />
+
+      <div class="posture-intro">
+        <h2 id="posture-title">Quiet execution, strict boundaries.</h2>
+        <p>
+          Exocorta maintains an informational public presence anchored in durable engineering
+          principles and long-term scientific capability.
+        </p>
+      </div>
+
+      <ol class="ledger">
+        {
+          posture.map((row) => (
+            <li class="ledger__row">
+              <span class="ledger__code mono">{row.code}</span>
+              <h3 class="ledger__title">{row.title}</h3>
+              <p class="ledger__body">{row.body}</p>
+              <span class="ledger__status mono upper">
+                <span
+                  class:list={['status-pip', !row.active && 'status-pip--outline']}
+                  aria-hidden="true"
+                />
+                <span>{row.status}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="notice-wrap">
+        <TickScale label="END OF BRIEF" />
+        <div class="notice mono upper">
+          <span class="notice__tag">Notice</span>
+          <p class="notice__text">
+            Informational brief only. Focused on post-tensor foundations, physics-first bio-model
+            replication, and ultra-compact design.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------------------------------------------------------------- hero */
+  .hero {
+    padding-top: clamp(1.4rem, 2.8vw, 2.4rem);
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-meta__left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+    color: var(--ink);
+  }
+
+  .hero-meta__right {
+    white-space: nowrap;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.8rem);
+    padding-block: clamp(2rem, 4.2vw, 3.6rem);
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .hero-title {
+    color: var(--ink-bright);
+    font-size: clamp(2.15rem, 4.6vw, 4.1rem);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+    max-width: 14ch;
+  }
+
+  .hero-lede {
+    max-width: 50ch;
+    margin-top: clamp(1.2rem, 2.2vw, 1.75rem);
+    color: var(--ink-2);
+    font-size: clamp(0.95rem, 1.08vw, 1.05rem);
+    line-height: 1.66;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: clamp(1.4rem, 2.6vw, 2rem);
+  }
+
+  .hero-state {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.7rem;
+    margin-top: clamp(1.4rem, 2.4vw, 2.1rem);
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-cells {
+    display: inline-flex;
+    gap: 3px;
+  }
+
+  .hero-cells i {
+    display: block;
+    width: 10px;
+    height: 6px;
+    border: 1px solid var(--line-mid);
+  }
+
+  .hero-cells i.on {
+    border-color: var(--ink-bright);
+    background: var(--ink-bright);
+  }
+
+  .hero-state__sep {
+    color: var(--dim);
+  }
+
+  /* mathematically exact 1px chamfered monitor frame */
+  .hero-visual {
+    min-width: 0;
+  }
+
+  .monitor {
+    --mc: var(--chamfer-sm);
+    --mcr: var(--chamfer-lg);
+    --me: rgba(17, 17, 16, 0.72);
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.85rem 0.9rem 0.65rem;
+    background-color: var(--bg-elev);
+    background-image:
+      linear-gradient(var(--me), var(--me)) var(--mc) 0 /
+        calc(100% - var(--mc) - var(--mcr)) 1px no-repeat,
+      linear-gradient(var(--me), var(--me)) calc(100% - 1px) var(--mcr) / 1px
+        calc(100% - var(--mcr)) no-repeat,
+      linear-gradient(var(--me), var(--me)) var(--mc) calc(100% - 1px) /
+        calc(100% - var(--mc)) 1px no-repeat,
+      linear-gradient(var(--me), var(--me)) 0 var(--mc) / 1px
+        calc(100% - var(--mc) - var(--mc)) no-repeat;
+  }
+
+  .monitor__cut {
+    position: absolute;
+    display: block;
+    color: var(--me);
+    pointer-events: none;
+  }
+
+  .monitor__cut path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .monitor__cut--tl {
+    top: 0;
+    left: 0;
+    width: var(--mc);
+    height: var(--mc);
+  }
+
+  .monitor__cut--tr {
+    top: 0;
+    right: 0;
+    width: var(--mcr);
+    height: var(--mcr);
+  }
+
+  .monitor__cut--bl {
+    bottom: 0;
+    left: 0;
+    width: var(--mc);
+    height: var(--mc);
+  }
+
+  .monitor__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0 0.2rem 0.6rem;
+    color: var(--muted);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+  }
+
+  .monitor__tag {
+    display: inline-flex;
+    align-items: center;
+    height: 1.2rem;
+    padding-inline: 0.4rem;
+    background: var(--ink-bright);
+    color: var(--bg);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .monitor__title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  .monitor__cells {
+    display: inline-flex;
+    gap: 3px;
+    margin-left: auto;
+    padding-right: 0.65rem;
+  }
+
+  .monitor__cells i {
+    display: block;
+    width: 10px;
+    height: 4px;
+    background: var(--dim);
+  }
+
+  .monitor__cells i:last-child {
+    background: var(--ink-bright);
+  }
+
+  .monitor__screen {
+    position: relative;
+    border: 1px solid var(--line);
+    background-color: var(--bg);
+    background-image: var(--grid-paint);
+    background-size: 24px 24px;
+    padding: 0.25rem;
+  }
+
+  .monitor__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.2rem 0;
+    color: var(--muted);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  /* spec strip */
+  .spec-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-mid);
+  }
+
+  .spec-strip__item {
+    min-width: 0;
+    padding: 0.95rem 1.25rem 1rem;
+    border-left: 1px solid var(--line);
+  }
+
+  .spec-strip__item:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .spec-strip__item:last-child {
+    padding-right: 0;
+  }
+
+  .spec-strip__item dd {
+    margin-top: 0.35rem;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  /* ------------------------------------------------------------- sections */
+  .section {
+    margin-top: var(--section-gap);
+  }
+
+  .section h2 {
+    color: var(--ink-bright);
+    font-size: clamp(1.5rem, 2.7vw, 2.35rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.032em;
+  }
+
+  /* --------------------------------------------------------------- thesis */
+  .thesis-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: start;
+    gap: clamp(2rem, 5vw, 4.6rem);
+    margin-top: clamp(1.8rem, 3.2vw, 2.8rem);
+  }
+
+  .thesis-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    max-width: 54ch;
+  }
+
+  .thesis-copy p {
+    color: var(--ink-2);
+    font-size: 0.9125rem;
+    line-height: 1.68;
+  }
+
+  .matrix-wrap {
+    min-width: 0;
+    overflow-x: auto;
+    border: 1px solid var(--line-mid);
+    background: var(--bg-elev);
+  }
+
+  .matrix-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--line-mid);
+    background: var(--bg-panel);
+    color: var(--ink);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+  }
+
+  .matrix-head span:last-child {
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+  }
+
+  .matrix th,
+  .matrix td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.45;
+  }
+
+  .matrix tbody tr:last-child th,
+  .matrix tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .matrix thead th {
+    color: var(--muted);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line-mid);
+  }
+
+  .matrix tbody th {
+    color: var(--ink);
+    font-weight: 500;
+    width: 30%;
+    font-size: 0.75rem;
+  }
+
+  .matrix__old {
+    color: var(--muted);
+    width: 35%;
+  }
+
+  .matrix__new {
+    color: var(--ink-bright);
+    font-weight: 500;
+    width: 35%;
+    border-left: 1px solid var(--line);
+  }
+
+  /* -------------------------------------------------------------- domains */
+  .domains-intro,
+  .posture-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.85rem 3rem;
+    margin-top: clamp(1.6rem, 2.8vw, 2.4rem);
+  }
+
+  .domains-intro > p,
+  .posture-intro > p {
+    flex: 1 1 20rem;
+    max-width: 44ch;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.62;
+  }
+
+  .domain-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+    margin-top: clamp(1.6rem, 2.8vw, 2.3rem);
+  }
+
+  .domain-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+    padding: clamp(1.1rem, 2vw, 1.5rem);
+    border: 1px solid var(--line-mid);
+    background: var(--bg-elev);
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .domain-card:hover {
+    border-color: var(--ink-bright);
+  }
+
+  .domain-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.13em;
+  }
+
+  .domain-card__code {
+    display: inline-flex;
+    align-items: center;
+    height: 1.3rem;
+    padding-inline: 0.45rem;
+    border: 1px solid var(--ink);
+    color: var(--ink-bright);
+    font-weight: 600;
+  }
+
+  .domain-card__scope {
+    color: var(--muted);
+    text-align: right;
+  }
+
+  .domain-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .domain-card h3 {
+    color: var(--ink-bright);
+    font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .domain-card p {
+    color: var(--ink-2);
+    font-size: 0.875rem;
+    line-height: 1.64;
+  }
+
+  /* -------------------------------------------------------------- posture */
+  .ledger {
+    margin-top: clamp(1.6rem, 2.8vw, 2.3rem);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .ledger__row {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 0.9fr) minmax(0, 1.6fr) 7.5rem;
+    align-items: baseline;
+    gap: 0.75rem clamp(1.25rem, 3vw, 2.5rem);
+    padding-block: clamp(1.1rem, 2vw, 1.45rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ledger__code {
+    color: var(--muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+
+  .ledger__title {
+    color: var(--ink-bright);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .ledger__body {
+    color: var(--ink-2);
+    font-size: 0.875rem;
+    line-height: 1.62;
+  }
+
+  .ledger__status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    color: var(--ink);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  .notice-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-top: clamp(2rem, 3.6vw, 3rem);
+  }
+
+  .notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding: 0.95rem 1.15rem;
+    border: 1px solid var(--line-mid);
+    background: var(--bg-panel);
+    font-size: 0.6875rem;
+    letter-spacing: 0.09em;
+  }
+
+  .notice__tag {
+    display: inline-flex;
+    align-items: center;
+    height: 1.35rem;
+    padding-inline: 0.5rem;
+    background: var(--ink-bright);
+    color: var(--bg);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  .notice__text {
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  /* ----------------------------------------------------------- responsive */
+  @media (max-width: 66em) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.2rem;
+    }
+
+    .hero-title {
+      max-width: 18ch;
+    }
+
+    .hero-visual {
+      max-width: 560px;
+      width: 100%;
+    }
+
+    .thesis-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .spec-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .spec-strip__item:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .spec-strip__item:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+
+    .ledger__row {
+      grid-template-columns: 4rem minmax(0, 1fr) auto;
+    }
+
+    .ledger__body {
+      grid-column: 2 / -1;
+    }
+  }
+
+  @media (max-width: 48em) {
+    .domain-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .matrix th,
+    .matrix td {
+      padding: 0.7rem 0.75rem;
+    }
+  }
+
+  @media (max-width: 40em) {
+    .hero-meta__right {
+      display: none;
+    }
+
+    .hero-state {
+      width: 100%;
+    }
+
+    .hero-state__sep {
+      display: none;
+    }
+
+    .spec-strip {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .spec-strip__item,
+    .spec-strip__item:nth-child(even) {
+      padding-inline: 0;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .spec-strip__item:first-child {
+      border-top: 0;
+    }
+
+    .ledger__row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.5rem 1rem;
+    }
+
+    .ledger__title {
+      grid-column: 1 / -1;
+      order: 2;
+    }
+
+    .ledger__body {
+      grid-column: 1 / -1;
+      order: 3;
+    }
+
+    .ledger__code {
+      order: 0;
+    }
+
+    .ledger__status {
+      order: 1;
+    }
+
+    .monitor__cells {
+      display: none;
+    }
+
+    .monitor__foot {
+      flex-wrap: wrap;
+      white-space: normal;
+      gap: 0.25rem 0.75rem;
+    }
+
+    .matrix {
+      font-size: 0.72rem;
+    }
+
+    .matrix-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+    }
+
+    .hero-actions {
+      width: 100%;
+    }
+
+    .hero-actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>

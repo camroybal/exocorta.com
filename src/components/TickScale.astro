@@ -1,0 +1,80 @@
+---
+interface Props {
+  label?: string;
+}
+const { label } = Astro.props;
+---
+
+<div class="tick-scale" aria-hidden="true">
+  <span class="tick-scale__end"></span>
+  <span class="tick-scale__track">
+    <span class="tick-scale__minor"></span>
+    <span class="tick-scale__major"></span>
+  </span>
+  {label && <span class="tick-scale__label">{label}</span>}
+  <span class="tick-scale__end tick-scale__end--diamond"></span>
+</div>
+
+<style>
+  .tick-scale {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    height: 12px;
+    color: var(--ink);
+  }
+
+  .tick-scale__end {
+    flex: none;
+    width: 5px;
+    height: 5px;
+    background: var(--ink-bright);
+  }
+
+  .tick-scale__end--diamond {
+    transform: rotate(45deg);
+    width: 4px;
+    height: 4px;
+  }
+
+  .tick-scale__track {
+    position: relative;
+    flex: 1;
+    height: 8px;
+    border-top: 1px solid var(--line-mid);
+  }
+
+  .tick-scale__minor {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to right,
+      rgba(17, 17, 16, 0.28) 0 1px,
+      transparent 1px 10px
+    );
+    height: 4px;
+  }
+
+  .tick-scale__major {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to right,
+      rgba(17, 17, 16, 0.72) 0 1px,
+      transparent 1px 50px
+    );
+    height: 8px;
+  }
+
+  .tick-scale__label {
+    flex: none;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+</style>

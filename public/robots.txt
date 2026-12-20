@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://exocorta.com/sitemap-index.xml
